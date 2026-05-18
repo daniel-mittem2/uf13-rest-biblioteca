@@ -6,7 +6,7 @@ services:
       MYSQL_DATABASE: biblioteca_db
       MYSQL_ROOT_PASSWORD: root
     ports:
-      - "3306:3306" # mappa la porta del container alla stessa porta di codespace
+      - "9906:3306" # mappa la porta 3306 del container alla porta 9906 dell'host
     networks:
       - app-network
 

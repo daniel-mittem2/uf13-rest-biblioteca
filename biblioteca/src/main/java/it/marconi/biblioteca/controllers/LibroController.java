@@ -2,6 +2,7 @@ package it.marconi.biblioteca.controllers;
 
 import java.util.List;
 
+import it.marconi.biblioteca.domain.response.APIResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,9 +28,9 @@ public class LibroController {
 
     @GetMapping
     @Operation(summary = "Recupera la lista di tutti i libri")
-    public List<LibroDTO> getAll() {
-
-        return libroService.findAll();
+    public APIResponse<List<LibroDTO>> getAll(){
+        List<LibroDTO> listaLibri = libroService.findAll();
+        return APIResponse.success(listaLibri);
     }
 
     @GetMapping("/{isbn}")
