@@ -23,7 +23,7 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/autori")
 public class AutoreController {
-    
+
     @Autowired
     LibroService libroService;
 
@@ -54,7 +54,7 @@ public class AutoreController {
     @GetMapping("/{id}/libri")
     @Operation(summary = "Recupera tutti i libri di un dato autore")
     public List<LibroDTO> getLibriByAutore(@PathVariable Integer id) {
-        
+
         return libroService.getByAutoreId(id);
     }
 
