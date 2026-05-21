@@ -3,6 +3,7 @@ package it.marconi.biblioteca.controllers;
 import java.util.List;
 import java.util.Optional;
 
+import io.micrometer.core.annotation.Timed;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -38,6 +39,10 @@ public class AutoreController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Cerca un autore dato il suo ID")
+    @Timed(
+            value= "biblioteca.autore.getById",
+            description = "Tempo impepiegato per recuperare un autore per id"
+    )
     public ResponseEntity<AutoreDTO> getAutore(@PathVariable Integer id) {
 
         Optional<AutoreDTO> autore = autoreService.getById(id);

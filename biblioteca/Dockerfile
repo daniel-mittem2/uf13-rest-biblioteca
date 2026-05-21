@@ -9,12 +9,12 @@ COPY src ./src
 RUN mvn clean package -DskipTests
 
 # ST2: RUN
-FROM amazoncorretto:21-alpine3.21
+FROM amazoncorretto:21-alpine3.21-jdk AS RUN
 
 WORKDIR /app
 
 COPY --from=build /app/target/*.jar biblioteca.jar
 
-EXPOSE 9999
+EXPOSE 8080
 
-ENTRYPOINT ["java", "-jar", "biblioteca.jar", "--spring.profiles.active=prod"]
+ENTRYPOINT ["java", "-jar", "biblioteca.jar"]

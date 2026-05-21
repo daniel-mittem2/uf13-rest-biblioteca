@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'api:biblioteca'
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['api-biblioteca:8080']
